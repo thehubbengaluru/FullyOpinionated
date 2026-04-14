@@ -1,14 +1,23 @@
 import type { Metadata } from 'next'
-import { Playfair_Display } from 'next/font/google'
+import { Cormorant_Garamond, Special_Elite } from 'next/font/google'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import './globals.css'
 
-const playfairDisplay = Playfair_Display({
-  weight: ['400', '700'],
+// Editorial headlines — old press Garamond, more worn than Playfair
+const cormorantGaramond = Cormorant_Garamond({
+  weight: ['300', '400', '500', '600', '700'],
   style: ['normal', 'italic'],
   subsets: ['latin'],
-  variable: '--font-playfair',
+  variable: '--font-cormorant',
+  display: 'swap',
+})
+
+// Masthead title — authentic typewriter key imprint aesthetic
+const specialElite = Special_Elite({
+  weight: ['400'],
+  subsets: ['latin'],
+  variable: '--font-special-elite',
   display: 'swap',
 })
 
@@ -73,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${playfairDisplay.variable} ${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${cormorantGaramond.variable} ${specialElite.variable} ${GeistSans.variable} ${GeistMono.variable}`}
     >
       <head>
         <script

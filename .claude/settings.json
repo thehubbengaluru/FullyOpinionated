@@ -29,7 +29,9 @@
       "Bash(python scripts/search.py \"editorial news aggregator vintage typewriter minimal black white newspaper\" --design-system -p \"FullyOpinionated\" -f markdown)",
       "Bash(python cli/assets/scripts/search.py \"editorial news aggregator vintage typewriter minimal black white newspaper\" --design-system -p \"FullyOpinionated\" -f markdown)",
       "Bash(python cli/assets/scripts/search.py \"editorial newspaper card grid typography hierarchy spacing\" --domain ux -n 8)",
-      "Bash(npm list:*)"
+      "Bash(npm list:*)",
+      "Bash(python cli/assets/scripts/search.py \"typewriter vintage editorial serif newspaper heading\" --domain typography -n 8)",
+      "Bash(python cli/assets/scripts/search.py \"typewriter monospace vintage old press letterpress\" --domain google-fonts -n 6)"
     ]
   }
 }

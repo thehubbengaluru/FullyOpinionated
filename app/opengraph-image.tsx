@@ -29,9 +29,10 @@ export default async function Image() {
             color: '#0A0A0A',
             lineHeight: 1,
             marginBottom: 24,
-            letterSpacing: '-0.02em',
-            fontFamily: 'Georgia, serif',
-            fontStyle: 'italic',
+            letterSpacing: '0.01em',
+            fontFamily: '"Courier New", Courier, monospace',
+            fontStyle: 'normal',
+            fontWeight: 400,
           }}
         >
           FullyOpinionated

@@ -223,10 +223,14 @@ async function rankWithClaude(
     return pool.slice(0, 5)
   }
 
-  const client = new Anthropic({ apiKey })
+  // maxRetries handles transient 529 overloaded errors with exponential backoff
+  const client = new Anthropic({ apiKey, maxRetries: 4 })
+
+  // Cap at 30 articles to keep token count reasonable (~3k input tokens)
+  const candidates = pool.slice(0, 30)
 
   // Build the numbered candidate list for the prompt
-  const candidateList = pool
+  const candidateList = candidates
     .map((a, i) => `[${i}] Title: ${a.title}\n    Description: ${a.description}`)
     .join('\n\n')
 
@@ -269,9 +273,9 @@ ${candidateList}`
 
   // Map indices back to articles, guard out-of-bounds
   return indices
-    .filter(i => typeof i === 'number' && i >= 0 && i < pool.length)
+    .filter(i => typeof i === 'number' && i >= 0 && i < candidates.length)
     .slice(0, 5)
-    .map(i => pool[i])
+    .map(i => candidates[i])
 }
 
 // ---------------------------------------------------------------------------
