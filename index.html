@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FullyOpinionated — News for people who think in systems</title>
+
+  <!-- Meta -->
+  <meta name="description" content="Three verticals. Curated signal. No noise. News across the Future of Work, Education, and Human Connection." />
+  <meta property="og:title" content="FullyOpinionated" />
+  <meta property="og:description" content="Three verticals. Curated signal. No noise." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       MASTHEAD
+  ============================================================ -->
+  <header id="masthead">
+    <div class="wrapper">
+      <div class="masthead__inner">
+        <div class="masthead__brand">
+          <h1 class="masthead__title">FullyOpinionated</h1>
+          <p class="masthead__tagline">News for people who think in systems.</p>
+          <p class="masthead__edition">Edition 14 &middot; April 2026</p>
+        </div>
+        <nav class="masthead__nav" aria-label="Section navigation">
+          <a href="#work" class="masthead__nav-link">Work</a>
+          <span class="masthead__nav-sep" aria-hidden="true">/</span>
+          <a href="#education" class="masthead__nav-link">Education</a>
+          <span class="masthead__nav-sep" aria-hidden="true">/</span>
+          <a href="#connection" class="masthead__nav-link">Connection</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="main">
+
+    <!-- FUTURE OF WORK -->
+    <section id="work" class="news-section" aria-labelledby="work-heading">
+      <div class="wrapper">
+        <div class="section-header animate-on-scroll">
+          <div class="section-header__top">
+            <span class="tag tag--work">Future of Work</span>
+          </div>
+          <h2 class="section-header__title" id="work-heading">Future of Work</h2>
+          <p class="section-header__note">How labour, output, and identity are being renegotiated.</p>
+        </div>
+        <div class="card-grid" data-section="work" aria-label="Future of Work stories">
+          <!-- Cards injected by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- FUTURE OF EDUCATION -->
+    <section id="education" class="news-section" aria-labelledby="education-heading">
+      <div class="wrapper">
+        <div class="section-header animate-on-scroll">
+          <div class="section-header__top">
+            <span class="tag tag--education">Future of Education</span>
+          </div>
+          <h2 class="section-header__title" id="education-heading">Future of Education</h2>
+          <p class="section-header__note">How learning is being rebuilt from first principles.</p>
+        </div>
+        <div class="card-grid" data-section="education" aria-label="Future of Education stories">
+          <!-- Cards injected by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- FUTURE OF HUMAN CONNECTION -->
+    <section id="connection" class="news-section" aria-labelledby="connection-heading">
+      <div class="wrapper">
+        <div class="section-header animate-on-scroll">
+          <div class="section-header__top">
+            <span class="tag tag--connection">Future of Connection</span>
+          </div>
+          <h2 class="section-header__title" id="connection-heading">Future of Human Connection</h2>
+          <p class="section-header__note">How people are finding, forming, and keeping each other.</p>
+        </div>
+        <div class="card-grid" data-section="connection" aria-label="Future of Human Connection stories">
+          <!-- Cards injected by main.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="wrapper">
+      <div class="footer__inner">
+
+        <div class="footer__newsletter">
+          <p class="footer__newsletter-label">Get the next edition in your inbox.</p>
+          <form class="footer__form" id="newsletter-form" novalidate>
+            <div class="footer__form-row">
+              <label for="email-input" class="sr-only">Email address</label>
+              <input
+                type="email"
+                id="email-input"
+                name="email"
+                class="footer__input"
+                placeholder="your@email.com"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" class="footer__btn">Subscribe</button>
+            </div>
+            <p class="footer__confirm" id="newsletter-confirm" aria-live="polite" hidden>
+              Thanks — you're on the list.
+            </p>
+          </form>
+        </div>
+
+        <nav class="footer__links" aria-label="Footer navigation">
+          <a href="#" class="footer__link">About</a>
+          <span class="footer__links-sep" aria-hidden="true">&middot;</span>
+          <a href="#" class="footer__link">Archive</a>
+          <span class="footer__links-sep" aria-hidden="true">&middot;</span>
+          <a href="#" class="footer__link">Submit a Story</a>
+        </nav>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__tagline">Three verticals. Curated signal. No noise.</p>
+        <p class="footer__copy">&copy; 2026 FullyOpinionated. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

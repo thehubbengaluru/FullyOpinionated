@@ -1,0 +1,173 @@
+{
+  "work": [
+    {
+      "id": "w1",
+      "section": "work",
+      "headline": "The Four-Day Week Is No Longer an Experiment — It's a Policy",
+      "source": "The Economist",
+      "source_url": "https://www.economist.com",
+      "published_date": "Apr 10, 2026",
+      "summary": "Governments in Germany, Portugal, and Scotland have moved from pilot programmes to binding legislation on the four-day working week. Economists are split: productivity data from the pilots looks promising, but critics argue the gains are unevenly distributed — concentrated in white-collar knowledge work while leaving manufacturing and care sectors behind. The political momentum, however, appears unstoppable.",
+      "is_featured": true,
+      "tag": "Labour Policy"
+    },
+    {
+      "id": "w2",
+      "section": "work",
+      "headline": "AI Agents Are Now Doing the Work of Junior Analysts at Tier-1 Banks",
+      "source": "Financial Times",
+      "source_url": "https://www.ft.com",
+      "published_date": "Apr 8, 2026",
+      "summary": "Goldman and JPMorgan have quietly reduced graduate intake by 30% as autonomous agents handle first-draft research, deck building, and data modelling.",
+      "is_featured": false,
+      "tag": "AI & Labour"
+    },
+    {
+      "id": "w3",
+      "section": "work",
+      "headline": "The New Office Politics: Who Gets Called Back and Why It Matters",
+      "source": "Harvard Business Review",
+      "source_url": "https://hbr.org",
+      "published_date": "Apr 7, 2026",
+      "summary": "Return-to-office mandates are sorting employees in unexpected ways. Proximity bias is back, and the data suggests remote workers are losing promotions at a 2:1 rate.",
+      "is_featured": false,
+      "tag": "Remote & Hybrid"
+    },
+    {
+      "id": "w4",
+      "section": "work",
+      "headline": "Founder Mode Is Just Micromanagement With Better PR",
+      "source": "Wired",
+      "source_url": "https://www.wired.com",
+      "published_date": "Apr 5, 2026",
+      "summary": "A critical look at the 'founder mode' narrative and what it actually means for the people who work inside these organisations.",
+      "is_featured": false,
+      "tag": "Founder Culture"
+    },
+    {
+      "id": "w5",
+      "section": "work",
+      "headline": "Gig Platforms Are Quietly Building the New Middle Management",
+      "source": "MIT Technology Review",
+      "source_url": "https://www.technologyreview.com",
+      "published_date": "Apr 3, 2026",
+      "summary": "Uber, Deliveroo, and their peers are introducing algorithmic supervision layers that behave exactly like middle management — without the salary or accountability.",
+      "is_featured": false,
+      "tag": "Gig Economy"
+    }
+  ],
+  "education": [
+    {
+      "id": "e1",
+      "section": "education",
+      "headline": "India's IITs Are Losing Students to YouTube, Discord, and Each Other",
+      "source": "Rest of World",
+      "source_url": "https://restofworld.org",
+      "published_date": "Apr 9, 2026",
+      "summary": "Inside the quiet exodus from India's most prestigious engineering institutions. Students are deferring, dropping out, or treating their degree as a credential placeholder while building real skills through informal networks, open-source projects, and peer-to-peer Discord servers. The IITs built their reputation on scarcity — that scarcity is now their liability. What happens when the signal value of a degree decouples from the learning itself?",
+      "is_featured": true,
+      "tag": "Credential Collapse"
+    },
+    {
+      "id": "e2",
+      "section": "education",
+      "headline": "Khan Academy's AI Tutor Has Now Taught 10 Million Students. Here's What It Got Wrong.",
+      "source": "The Atlantic",
+      "source_url": "https://www.theatlantic.com",
+      "published_date": "Apr 8, 2026",
+      "summary": "Khanmigo hit its targets on access — but a two-year study reveals persistent gaps in motivation, retention, and the transfer of knowledge to new contexts.",
+      "is_featured": false,
+      "tag": "AI Tutors"
+    },
+    {
+      "id": "e3",
+      "section": "education",
+      "headline": "The Bootcamp Bubble Is Deflating. What Replaces It?",
+      "source": "Bloomberg",
+      "source_url": "https://www.bloomberg.com",
+      "published_date": "Apr 6, 2026",
+      "summary": "After five years of expansion, coding bootcamp enrolment has dropped 40% as employers recalibrate what they actually need from entry-level hires.",
+      "is_featured": false,
+      "tag": "Bootcamp vs Degree"
+    },
+    {
+      "id": "e4",
+      "section": "education",
+      "headline": "Night School Is Back — and This Time It's Actually Working",
+      "source": "Tortoise Media",
+      "source_url": "https://www.tortoisemedia.com",
+      "published_date": "Apr 4, 2026",
+      "summary": "A wave of evening learning communities — part social club, part seminar — is filling the gap between formal education and professional development.",
+      "is_featured": false,
+      "tag": "Informal Learning"
+    },
+    {
+      "id": "e5",
+      "section": "education",
+      "headline": "Homeschooling's Unlikely New Constituency: Urban, Dual-Income, Highly Educated Parents",
+      "source": "New York Times",
+      "source_url": "https://www.nytimes.com",
+      "published_date": "Apr 2, 2026",
+      "summary": "Once the domain of religious communities and rural families, homeschooling is being adopted by a new demographic — and their reasons have nothing to do with faith.",
+      "is_featured": false,
+      "tag": "Learning Futures"
+    }
+  ],
+  "connection": [
+    {
+      "id": "c1",
+      "section": "connection",
+      "headline": "Co-Living Is Growing Up: Inside Bangalore's First Intentional Community for Founders",
+      "source": "Wired India",
+      "source_url": "https://www.wired.com",
+      "published_date": "Apr 11, 2026",
+      "summary": "Sixty adults. One converted factory building. Shared meals, shared childcare, shared ambition. The Jayanagar Co-Lab experiment in Bangalore is eighteen months old and still intact — a rare outcome in a space littered with well-intentioned failures. What makes it work is not the architecture or the amenities but a set of deliberate social contracts that its founders wrote before a single person moved in. A long read on what it actually takes to build a community of people who chose each other.",
+      "is_featured": true,
+      "tag": "Intentional Community"
+    },
+    {
+      "id": "c2",
+      "section": "connection",
+      "headline": "Dating App Fatigue Has Reached a Tipping Point. Users Are Logging Off.",
+      "source": "The Guardian",
+      "source_url": "https://www.theguardian.com",
+      "published_date": "Apr 9, 2026",
+      "summary": "Match Group's quarterly numbers tell the story. Monthly active users on Hinge and Tinder are down for the third consecutive quarter as people report exhaustion with the format itself.",
+      "is_featured": false,
+      "tag": "Digital vs Physical"
+    },
+    {
+      "id": "c3",
+      "section": "connection",
+      "headline": "The Loneliness Epidemic Has a Class Dimension Nobody Wants to Talk About",
+      "source": "Noema Magazine",
+      "source_url": "https://www.noemamag.com",
+      "published_date": "Apr 7, 2026",
+      "summary": "Research increasingly shows that social isolation is not evenly distributed. The geography of loneliness maps almost perfectly onto the geography of economic precarity.",
+      "is_featured": false,
+      "tag": "Loneliness Epidemic"
+    },
+    {
+      "id": "c4",
+      "section": "connection",
+      "headline": "Third Spaces Are Disappearing Just as We Need Them Most",
+      "source": "Citylab",
+      "source_url": "https://www.bloomberg.com/citylab",
+      "published_date": "Apr 5, 2026",
+      "summary": "Libraries, pubs, community centres, parks — the informal gathering places that sustain civic life are under pressure from rising costs and falling footfall simultaneously.",
+      "is_featured": false,
+      "tag": "Third Spaces"
+    },
+    {
+      "id": "c5",
+      "section": "connection",
+      "headline": "Why Gen Z Is Choosing 'Friendship Marriage' Over Romantic Partnership",
+      "source": "Vox",
+      "source_url": "https://www.vox.com",
+      "published_date": "Apr 3, 2026",
+      "summary": "A growing number of young adults are formalising platonic life partnerships — sharing finances, homes, and long-term plans — as an alternative to the romantic couple form.",
+      "is_featured": false,
+      "tag": "Relationship Futures"
+    }
+  ]
+}

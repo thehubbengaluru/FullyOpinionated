@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/search.py \"editorial news publication minimalist notion clean reading\" --design-system -p \"FullyOpinionated\" -f markdown)",
+      "Bash(python cli/assets/scripts/search.py \"editorial news publication minimalist notion clean reading\" --design-system -p \"FullyOpinionated\" -f markdown)",
+      "Bash(python cli/assets/scripts/search.py \"notion documentation tool clean editorial\" --domain style -n 5)",
+      "Bash(python cli/assets/scripts/search.py \"editorial publication content reading\" --domain color -n 3)",
+      "WebFetch(domain:currentsapi.services)",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?keywords=education+learning&language=en&page_size=5\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('status:', d.get\\('status'\\)\\); print\\('count:', len\\(d.get\\('news',[]\\)\\) if 'news' in d else 0\\); [print\\('---', n['title'][:80], '|', n['description'][:60] if n.get\\('description'\\) else 'NO DESC'\\) for n in d.get\\('news',[]\\)]\")",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?keywords=future+of+education&language=en&page_size=5\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('status:', d.get\\('status'\\)\\); news=d.get\\('news',[]\\); print\\('count:', len\\(news\\)\\); [print\\(i, n['title'][:70].encode\\('ascii','replace'\\).decode\\(\\), '| desc_len:', len\\(n.get\\('description',''\\) or ''\\)\\) for i,n in enumerate\\(news\\)]\")",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?keywords=loneliness+social&language=en&page_size=5\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?keywords=future+of+work+remote&language=en&page_size=5\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?category=education&language=en&page_size=8\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('status:', d.get\\('status'\\)\\); news=d.get\\('news',[]\\); print\\('count:', len\\(news\\)\\); [print\\(i, n['title'][:65].encode\\('ascii','replace'\\).decode\\(\\), '| cat:', n.get\\('category'\\), '| desc_len:', len\\(n.get\\('description',''\\) or ''\\)\\) for i,n in enumerate\\(news\\)]\")",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?category=society&language=en&page_size=8\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('status:', d.get\\('status'\\)\\); news=d.get\\('news',[]\\); print\\('count:', len\\(news\\)\\); [print\\(i, n['title'][:65].encode\\('ascii','replace'\\).decode\\(\\), '| desc_len:', len\\(n.get\\('description',''\\) or ''\\)\\) for i,n in enumerate\\(news\\)]\")",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?category=labour&language=en&page_size=8\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?keywords=AI+workplace+automation&language=en&page_size=8\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); news=d.get\\('news',[]\\); print\\('work - count:', len\\(news\\)\\); [print\\(i, n['title'][:70].encode\\('ascii','replace'\\).decode\\(\\), '| desc_len:', len\\(n.get\\('description',''\\) or ''\\)\\) for i,n in enumerate\\(news\\)]\")",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?keywords=online+learning+AI+university&language=en&page_size=8\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); news=d.get\\('news',[]\\); print\\('edu - count:', len\\(news\\)\\); [print\\(i, n['title'][:70].encode\\('ascii','replace'\\).decode\\(\\), '| desc_len:', len\\(n.get\\('description',''\\) or ''\\)\\) for i,n in enumerate\\(news\\)]\")",
+      "Bash(curl -s \"https://api.currentsapi.services/v1/search?keywords=loneliness+community+social&language=en&page_size=8\" -H \"Authorization: EWUn5kZ12JeQvy-yh77ZUN4hdBuSAMQ70Fe41eh_6lvQ1cjv\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); news=d.get\\('news',[]\\); print\\('conn - count:', len\\(news\\)\\); [print\\(i, n['title'][:70].encode\\('ascii','replace'\\).decode\\(\\), '| desc_len:', len\\(n.get\\('description',''\\) or ''\\)\\) for i,n in enumerate\\(news\\)]\")",
+      "Bash(python cli/assets/scripts/search.py \"vintage typewriter editorial newspaper black white monochrome\" --design-system -p \"FullyOpinionated\" -f markdown)",
+      "Bash(python cli/assets/scripts/search.py \"typewriter monospace vintage newspaper\" --domain typography -n 3)",
+      "Bash(python cli/assets/scripts/search.py \"typewriter courier mono serif vintage\" --domain google-fonts -n 4)",
+      "Bash(python scripts/search.py \"editorial news aggregator vintage typewriter minimal black white newspaper\" --design-system -p \"FullyOpinionated\" -f markdown)",
+      "Bash(python cli/assets/scripts/search.py \"editorial news aggregator vintage typewriter minimal black white newspaper\" --design-system -p \"FullyOpinionated\" -f markdown)"
+    ]
+  }
+}
