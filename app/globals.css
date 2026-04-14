@@ -59,6 +59,7 @@ html {
 }
 
 body {
+  zoom: 0.75;
   background-color: var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-sans);
