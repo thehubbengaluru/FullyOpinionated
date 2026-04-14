@@ -27,7 +27,9 @@
       "Bash(python cli/assets/scripts/search.py \"typewriter monospace vintage newspaper\" --domain typography -n 3)",
       "Bash(python cli/assets/scripts/search.py \"typewriter courier mono serif vintage\" --domain google-fonts -n 4)",
       "Bash(python scripts/search.py \"editorial news aggregator vintage typewriter minimal black white newspaper\" --design-system -p \"FullyOpinionated\" -f markdown)",
-      "Bash(python cli/assets/scripts/search.py \"editorial news aggregator vintage typewriter minimal black white newspaper\" --design-system -p \"FullyOpinionated\" -f markdown)"
+      "Bash(python cli/assets/scripts/search.py \"editorial news aggregator vintage typewriter minimal black white newspaper\" --design-system -p \"FullyOpinionated\" -f markdown)",
+      "Bash(python cli/assets/scripts/search.py \"editorial newspaper card grid typography hierarchy spacing\" --domain ux -n 8)",
+      "Bash(npm list:*)"
     ]
   }
 }

@@ -1,12 +1,18 @@
 /**
- * Currents API integration for FullyOpinionated.
+ * News pipeline for FullyOpinionated.
  *
- * Docs: https://currentsapi.services/en/docs/
- * Auth: Authorization header with API key
- * ISR:  Revalidates every 12 hours via Next.js fetch cache
- * Fallback: On any error, returns curated static data from data/news.json
+ * Strategy per section:
+ *   1. Run 3 focused Currents API queries in parallel (2-word keywords → real results)
+ *   2. Merge all articles, deduplicate by URL
+ *   3. Send the pool (~30–40 articles) to Claude Haiku for editorial ranking
+ *   4. Return the top 5 ranked articles (index 0 = featured)
+ *
+ * Fallback: any step that fails silently falls back to curated static data.
+ *
+ * Revalidation: 24 hours (ISR via Next.js fetch cache)
  */
 
+import Anthropic from '@anthropic-ai/sdk'
 import type { NewsItem, NewsData, SectionKey } from './news'
 import staticNews from '@/data/news.json'
 
@@ -33,26 +39,43 @@ interface CurrentsResponse {
 }
 
 // ---------------------------------------------------------------------------
-// Per-section search configuration
+// Per-section query configuration
 // ---------------------------------------------------------------------------
 
 /**
- * `keywords` – standard term search (AND logic on space-separated words).
- *
- * NOTE: The Currents API category taxonomy is unreliable (finance articles get
- * tagged as "education", etc.), so we use keyword-only queries verified against
- * the live API.
+ * 3 tight 2-word queries per section.
+ * Short queries hit the OR-ish logic of Currents search and return real results.
+ * We merge + dedupe the three pools before ranking.
  */
-const SECTION_CONFIG: Record<SectionKey, { keywords: string }> = {
-  work: {
-    keywords: 'AI workplace automation remote work',
-  },
-  education: {
-    keywords: 'online learning AI university education',
-  },
-  connection: {
-    keywords: 'loneliness community social friends',
-  },
+const SECTION_QUERIES: Record<SectionKey, string[]> = {
+  work: [
+    'AI workplace',
+    'remote work',
+    'workplace automation',
+  ],
+  education: [
+    'online learning',
+    'AI education',
+    'university future',
+  ],
+  connection: [
+    'loneliness epidemic',
+    'social connection',
+    'community building',
+  ],
+}
+
+/**
+ * Editorial focus description sent to Claude so it understands
+ * what "relevant" means for each section.
+ */
+const SECTION_FOCUS: Record<SectionKey, string> = {
+  work:
+    'how AI, automation, and shifting cultural norms are reshaping labour, output, identity, and the nature of work itself',
+  education:
+    'how learning is being rebuilt from first principles — AI tutors, credential collapse, new models of knowledge transfer, and the future of universities',
+  connection:
+    'how people are finding, forming, and keeping each other — loneliness, community, third spaces, digital vs physical relationships, and social fabric',
 }
 
 /**
@@ -61,12 +84,12 @@ const SECTION_CONFIG: Record<SectionKey, { keywords: string }> = {
  */
 const TAG_MAP: Record<SectionKey, Record<string, string>> = {
   work: {
-    labour:                     'AI & Labour',
-    economy_business_finance:   'Gig Economy',
-    science_technology:         'AI & Labour',
-    politics_government:        'Labour Policy',
-    general:                    'Future of Work',
-    _default:                   'Future of Work',
+    labour:                   'AI & Labour',
+    economy_business_finance: 'Gig Economy',
+    science_technology:       'AI & Labour',
+    politics_government:      'Labour Policy',
+    general:                  'Future of Work',
+    _default:                 'Future of Work',
   },
   education: {
     education:         'Learning Futures',
@@ -88,18 +111,12 @@ const TAG_MAP: Record<SectionKey, Record<string, string>> = {
 // Helpers
 // ---------------------------------------------------------------------------
 
-/**
- * Extracts a readable publication name from a URL.
- * e.g. "https://www.mit-technology-review.com/..." → "MIT Technology Review"
- */
 function extractSourceName(url: string): string {
   try {
     const hostname = new URL(url).hostname
-      .replace(/^www\./, '')          // strip www.
-      .split('.')[0]                  // take just the domain name part
-      .replace(/-/g, ' ')             // hyphens to spaces
-
-    // Title-case each word
+      .replace(/^www\./, '')
+      .split('.')[0]
+      .replace(/-/g, ' ')
     return hostname
       .split(' ')
       .map(w => w.charAt(0).toUpperCase() + w.slice(1))
@@ -109,9 +126,6 @@ function extractSourceName(url: string): string {
   }
 }
 
-/**
- * Formats an ISO 8601 timestamp to "Apr 10, 2026".
- */
 function formatDate(published: string): string {
   try {
     return new Intl.DateTimeFormat('en-US', {
@@ -124,9 +138,6 @@ function formatDate(published: string): string {
   }
 }
 
-/**
- * Picks the best editorial tag label from a list of Currents categories.
- */
 function pickTag(categories: string[], section: SectionKey): string {
   const map = TAG_MAP[section]
   for (const cat of categories) {
@@ -135,76 +146,180 @@ function pickTag(categories: string[], section: SectionKey): string {
   return map._default
 }
 
+function toNewsItem(article: CurrentsArticle, section: SectionKey, index: number): NewsItem {
+  return {
+    id:             article.id,
+    section,
+    headline:       article.title,
+    source:         extractSourceName(article.url),
+    source_url:     article.url,
+    published_date: formatDate(article.published),
+    summary:        article.description,
+    is_featured:    index === 0,
+    tag:            pickTag(article.category, section),
+  }
+}
+
 // ---------------------------------------------------------------------------
-// Core fetch function
+// Step 1 — Single Currents API query
 // ---------------------------------------------------------------------------
 
-const BASE = 'https://api.currentsapi.services'
+const BASE              = 'https://api.currentsapi.services'
 const REVALIDATE_SECONDS = 60 * 60 * 24 // 24 hours — daily refresh
 
-async function fetchSection(section: SectionKey): Promise<NewsItem[]> {
-  const apiKey = process.env.CURRENTS_API_KEY
-  if (!apiKey) throw new Error('CURRENTS_API_KEY is not set')
-
-  const { keywords } = SECTION_CONFIG[section]
-
+async function fetchQuery(keywords: string, apiKey: string): Promise<CurrentsArticle[]> {
   const params = new URLSearchParams({
     keywords,
     language:  'en',
-    page_size: '10',
+    page_size: '20',
   })
 
-  const endpoint = `${BASE}/v1/search?${params.toString()}`
-
-  const res = await fetch(endpoint, {
+  const res = await fetch(`${BASE}/v1/search?${params.toString()}`, {
     headers: { Authorization: apiKey },
     next:    { revalidate: REVALIDATE_SECONDS },
   })
 
-  if (!res.ok) {
-    throw new Error(
-      `Currents API ${res.status} for section "${section}": ${await res.text()}`
-    )
-  }
+  if (!res.ok) return [] // silently skip failed queries
 
   const data: CurrentsResponse = await res.json()
+  if (data.status !== 'ok' || !Array.isArray(data.news)) return []
 
-  if (data.status !== 'ok' || !Array.isArray(data.news) || data.news.length === 0) {
-    throw new Error(`Empty or error response for section "${section}"`)
+  return data.news
+}
+
+// ---------------------------------------------------------------------------
+// Step 2 — Merge + deduplicate by URL, filter low-quality articles
+// ---------------------------------------------------------------------------
+
+function mergeAndDedup(batches: CurrentsArticle[][]): CurrentsArticle[] {
+  const seen  = new Set<string>()
+  const pool: CurrentsArticle[] = []
+
+  for (const batch of batches) {
+    for (const article of batch) {
+      if (!article.url || seen.has(article.url)) continue
+      if (!article.title?.trim()) continue
+      if (!article.description || article.description.trim().length < 20) continue
+
+      seen.add(article.url)
+      pool.push(article)
+    }
   }
 
-  // Only keep articles that have a meaningful description (≥ 40 chars)
-  const valid = data.news.filter(
-    a => typeof a.description === 'string' && a.description.trim().length >= 40
-  )
+  return pool
+}
 
-  if (valid.length === 0) {
-    throw new Error(`No valid articles returned for section "${section}"`)
+// ---------------------------------------------------------------------------
+// Step 3 — Claude Haiku ranking: pick best 5 from the pool
+// ---------------------------------------------------------------------------
+
+async function rankWithClaude(
+  pool: CurrentsArticle[],
+  section: SectionKey,
+): Promise<CurrentsArticle[]> {
+  const apiKey = process.env.ANTHROPIC_API_KEY
+  if (!apiKey) {
+    console.warn('[FullyOpinionated] ANTHROPIC_API_KEY not set — skipping Claude ranking')
+    return pool.slice(0, 5)
   }
 
-  // Take up to 6; first becomes the featured story (1 featured + 3 row + 2 bottom)
-  return valid.slice(0, 6).map(
-    (article, index): NewsItem => ({
-      id:            article.id,
-      section,
-      headline:      article.title,
-      source:        extractSourceName(article.url),
-      source_url:    article.url,
-      published_date:formatDate(article.published),
-      summary:       article.description,
-      is_featured:   index === 0,
-      tag:           pickTag(article.category, section),
-    })
-  )
+  const client = new Anthropic({ apiKey })
+
+  // Build the numbered candidate list for the prompt
+  const candidateList = pool
+    .map((a, i) => `[${i}] Title: ${a.title}\n    Description: ${a.description}`)
+    .join('\n\n')
+
+  const prompt = `You are an editorial curator for FullyOpinionated, a serious editorial publication.
+
+Section focus: ${SECTION_FOCUS[section]}
+
+From the candidates below, select the 5 most editorially compelling articles. Prioritise:
+- Direct relevance to the section's editorial focus
+- Specificity and depth over vague generality
+- Consequential, non-obvious angles
+- Variety — do not pick 5 versions of the same story
+
+Return ONLY a valid JSON array of exactly 5 zero-based indices, best article first.
+Example format: [3, 0, 12, 7, 1]
+Do not include any other text, explanation, or markdown.
+
+Candidates:
+${candidateList}`
+
+  const message = await client.messages.create({
+    model:      'claude-haiku-4-5-20251001',
+    max_tokens: 64,
+    messages:   [{ role: 'user', content: prompt }],
+  })
+
+  // Strip markdown code fences if Claude wraps the response (e.g. ```json ... ```)
+  const raw = (message.content[0] as { type: string; text: string }).text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim()
+
+  // Parse the returned index array
+  const indices: number[] = JSON.parse(raw)
+
+  if (!Array.isArray(indices) || indices.length === 0) {
+    throw new Error('Claude returned an unexpected response format')
+  }
+
+  // Map indices back to articles, guard out-of-bounds
+  return indices
+    .filter(i => typeof i === 'number' && i >= 0 && i < pool.length)
+    .slice(0, 5)
+    .map(i => pool[i])
 }
 
 // ---------------------------------------------------------------------------
 // Public API
 // ---------------------------------------------------------------------------
 
+async function fetchSection(section: SectionKey): Promise<NewsItem[]> {
+  const apiKey = process.env.CURRENTS_API_KEY
+  if (!apiKey) throw new Error('CURRENTS_API_KEY is not set')
+
+  // Step 1: run 3 queries in parallel
+  const queries  = SECTION_QUERIES[section]
+  const batches  = await Promise.all(queries.map(q => fetchQuery(q, apiKey)))
+
+  // Step 2: merge + dedupe
+  const pool = mergeAndDedup(batches)
+
+  if (pool.length === 0) {
+    throw new Error(`No articles in pool for section "${section}"`)
+  }
+
+  console.log(`[FullyOpinionated] section="${section}" pool=${pool.length} articles before ranking`)
+
+  // Step 3: Claude ranking — with fallback to first 5 if it fails
+  let ranked: CurrentsArticle[]
+  try {
+    ranked = await rankWithClaude(pool, section)
+  } catch (err) {
+    console.error(`[FullyOpinionated] Claude ranking failed for "${section}":`, err)
+    ranked = pool.slice(0, 5) // graceful fallback
+  }
+
+  if (ranked.length === 0) {
+    throw new Error(`No ranked articles for section "${section}"`)
+  }
+
+  if (ranked.length < 5) {
+    console.warn(
+      `[FullyOpinionated] Only ${ranked.length} article(s) after ranking for "${section}" — expected 5`
+    )
+  }
+
+  return ranked.map((article, index) => toNewsItem(article, section, index))
+}
+
 /**
- * Fetches live news for all three sections in parallel.
- * Any section that fails falls back silently to the curated static data.
+ * Fetches and ranks live news for all three sections in parallel.
+ * Any section that fails falls back silently to curated static data.
  */
 export async function fetchAllNews(): Promise<NewsData> {
   const fallback = staticNews as NewsData
@@ -215,10 +330,9 @@ export async function fetchAllNews(): Promise<NewsData> {
     fetchSection('connection'),
   ])
 
-  // Log any failures in server logs without crashing the page
   for (const [label, result] of [
-    ['work', workResult],
-    ['education', eduResult],
+    ['work',       workResult],
+    ['education',  eduResult],
     ['connection', connResult],
   ] as const) {
     if (result.status === 'rejected') {
